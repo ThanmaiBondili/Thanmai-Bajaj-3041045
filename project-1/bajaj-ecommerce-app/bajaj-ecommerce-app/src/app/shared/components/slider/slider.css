@@ -1,0 +1,83 @@
+/* .carousel-item img {
+  height: 500px;
+  object-fit: cover;
+  
+} */
+
+
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform .7s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navigation Buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  z-index: 5;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.6);
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  width: 100%;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dots span {
+  width: 11px;
+  height: 11px;
+  background: #d3d3d3;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots .active {
+  background: #0074e4;
+}
+
+/* ✅ Mobile Responsive */
+@media (max-width: 768px) {
+  .slider-container {
+    height: 220px;
+  }
+
+  .prev, .next {
+    font-size: 20px;
+  }
+}

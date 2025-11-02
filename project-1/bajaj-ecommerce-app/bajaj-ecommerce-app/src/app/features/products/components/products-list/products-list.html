@@ -1,0 +1,241 @@
+
+<!--
+@if (product && product.data.length > 0) {
+<section class="container my-5" style="background-color: oklab(50.23% -0.02176 -0.17595)" >
+  <h2 class="text-center mb-5 fw-bold"> Latest Products</h2>
+
+  <div class="row g-4" style="background-color: oklab(50.23% -0.02176 -0.17595) ">
+    @for (product of product.data | paginate: { itemsPerPage: product.count, currentPage:
+    pageNumber, totalItems: product.total }; track product._id) {
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="card product-card border-0 shadow-sm h-100">
+        <div class="card-img-container position-relative">
+          
+          <img
+            [src]="product.images.length ? product.images[0] : '/optional.jpg'"
+            class="card-img-top"
+            [alt]="product.name"
+          />
+
+          @if (product.discount) {
+          <span class="discount-badge"> -{{ product.discount }}% </span>
+          }
+
+          <div class="hover-actions">
+            <button class="btn btn-light btn-sm rounded-circle me-2">
+              <i class="bi bi-heart"></i>
+            </button>
+            <button class="btn btn-primary btn-sm rounded-circle">
+              <i class="bi bi-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body text-center">
+          <h5 class="card-title text-dark fw-semibold">{{ product.name }}</h5>
+
+          <div class="price mb-2">
+            <span class="fw-bold" style="color: #006ad0">
+              ₹{{ product.price - (product.price * product.discount) / 100 }}
+            </span>
+            @if (product.discount) {
+            <span class="text-muted text-decoration-line-through ms-2"> ₹{{ product.price }} </span>
+            }
+          </div>
+
+          <div class="rating mb-3">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+            <i
+              class="bi"
+              [class.bi-star-fill]="star <= product.rating"
+              [class.text-warning]="star <= product.rating"
+              [class.bi-star]="star > product.rating"
+              [class.text-secondary]="star > product.rating"
+            >
+            </i>
+            }
+            <span class="small text-muted ms-1">({{ product.numReviews }} reviews)</span>
+          </div>
+
+          
+          <a
+            class="btn btn-outline-primary btn-sm px-3 rounded-pill"
+            [routerLink]="['/products', product._id]"
+          >
+            Show Details
+          </a>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+<div class="container text-center">
+  <pagination-controls
+    (pageChange)="onPageChange($event)"
+    class="my-pagination"
+    [responsive]="true"
+  ></pagination-controls>
+</div>
+} @else {
+<h4>Sorry! We did not find any products! Please try after some time!</h4>
+}
+-->
+
+
+
+
+
+
+
+<!-- <section class="container my-5">
+  <h2 class="mb-4 text-center">Products</h2>
+
+  <div class="row g-4">
+    <div class="col-md-3" *ngFor="let product of products">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-img-container position-relative">
+          <img
+            [src]="product.image"
+            class="card-img-top"
+            [alt]="product.title"
+            style="height: 220px; object-fit: cover;"
+          />
+          <div class="hover-actions position-absolute top-0 end-0 m-2 d-flex">
+            <button
+              class="btn btn-primary btn-sm rounded-circle"
+              (click)="addToCart(product)"
+              title="Add to Cart"
+            >
+              <i class="bi bi-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body text-center">
+          <h6 class="card-title mb-2">{{ product.title }}</h6>
+          <p class="fw-bold text-success">₹{{ product.price }}</p>
+          <button class="btn btn-outline-primary btn-sm" (click)="addToCart(product)">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+
+<section class="container my-5" style="background-color: oklab(50.23% -0.02176 -0.17595)">
+  <h2 class="text-center mb-5 fw-bold text-uppercase text-primary" style="-webkit-text-fill-color: whitesmoke;">Latest Products</h2>
+
+  <div class="row g-4">
+    @for (product of product.data | paginate: { itemsPerPage: product.count, currentPage: pageNumber, totalItems: product.total }; track product._id) {
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div
+        class="card product-card border-0 shadow-sm h-100 rounded-4 overflow-hidden position-relative"
+        style="transition: all 0.3s ease-in-out;"
+        onmouseover="this.style.transform='translateY(-6px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)'"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 3px 10px rgba(0,0,0,0.08)'"
+      >
+        <!-- Image Section -->
+        <div class="card-img-container position-relative" style="background-color: #f8f9fa;">
+          <img
+            [src]="product.images.length ? product.images[0] : '/optional.jpg'"
+            class="card-img-top"
+            [alt]="product.name"
+            style="height: 230px; object-fit: contain; padding: 15px;"
+          />
+
+          @if (product.discount) {
+          <span
+            class="badge bg-danger position-absolute top-0 start-0 m-2 rounded-pill px-3 py-2 shadow-sm"
+            style="font-size: 0.85rem;"
+          >
+            -{{ product.discount }}%
+          </span>
+          }
+
+          <!-- Hover Buttons -->
+          <div
+            class="hover-actions position-absolute top-0 end-0 m-2 d-flex flex-column gap-2"
+            style="opacity: 0; transition: opacity 0.3s;"
+          >
+            <button class="btn btn-light btn-sm rounded-circle shadow-sm" title="Add to Wishlist">
+              <i class="bi bi-heart text-danger"></i>
+            </button>
+            <button
+              class="btn btn-primary btn-sm rounded-circle shadow-sm"
+              (click)="addToCart(product)"
+              title="Add to Cart"
+            >
+              <i class="bi bi-cart-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body text-center">
+          <h5 class="card-title text-dark fw-semibold mb-2 text-truncate">{{ product.name }}</h5>
+
+          <div class="price mb-2">
+            <span class="fw-bold text-primary fs-5">
+              ₹{{ product.price - (product.price * product.discount) / 100 }}
+            </span>
+            @if (product.discount) {
+            <span class="text-muted text-decoration-line-through ms-2 small">
+              ₹{{ product.price }}
+            </span>
+            }
+          </div>
+
+          <!-- Ratings -->
+          <div class="rating mb-3">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+            <i
+              class="bi"
+              [class.bi-star-fill]="star <= product.rating"
+              [class.text-warning]="star <= product.rating"
+              [class.bi-star]="star > product.rating"
+              [class.text-secondary]="star > product.rating"
+            ></i>
+            }
+            <span class="small text-muted ms-1">({{ product.numReviews }} reviews)</span>
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex justify-content-center gap-2">
+            <a
+              class="btn btn-outline-primary btn-sm rounded-pill px-3"
+              [routerLink]="['/products', product._id]"
+            >
+              View Details
+            </a>
+            <button
+              class="btn btn-primary btn-sm rounded-pill px-3"
+              (click)="addToCart(product)"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Pagination -->
+<div class="container text-center mt-4">
+  <pagination-controls
+    (pageChange)="onPageChange($event)"
+    class="my-pagination"
+    [responsive]="true"
+  ></pagination-controls>
+</div>
+
+@if (!product || product.data.length === 0) {
+  <h4 class="text-center mt-5 text-muted">
+    Sorry! We didn’t find any products. Please try again later.
+  </h4>
+}

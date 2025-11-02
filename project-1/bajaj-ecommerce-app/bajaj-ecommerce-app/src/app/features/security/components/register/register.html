@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 400px">
+    <div class="text-center mb-3">
+      <h4 class="fw-bold mb-2" style="color: #006ad0">Bajaj</h4>
+      <p class="text-muted">Create a new account</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Full Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="name"
+          required
+          placeholder="Enter your full name"
+          [(ngModel)]="user.name"
+          #name="ngModel"
+        />
+        @if (name.invalid && (name.dirty || name.touched)) { @if (name.errors?.['required']) {
+        <div class="alert alert-danger">Full Name is required field!</div>
+        } }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          required
+          placeholder="Enter your email"
+          [(ngModel)]="user.email"
+          #email="ngModel"
+        />
+        @if (email.invalid && (email.dirty || email.touched)) { @if (email.errors?.['required']) {
+        <div class="alert alert-danger">Email Id is required field!</div>
+        } @if (email.errors?.['pattern']) {
+        <div class="alert alert-danger">Please enter valid email id! Ex- john@abc.com</div>
+        } }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          required
+          minlength="6"
+          placeholder="Create a password"
+          [(ngModel)]="user.password"
+          #password="ngModel"
+        />
+        @if (password.invalid && (password.dirty || password.touched)) { @if
+        (password.errors?.['required']) {
+        <div class="alert alert-danger">Password is required field!</div>
+        } @if (password.errors?.['minlength']) {
+        <div class="alert alert-danger">Please enter minimum 6 characters!</div>
+        } }
+      </div>
+
+      <div class="d-grid mt-3">
+        <button
+          type="submit"
+          [disabled]="registerForm.invalid"
+          class="btn btn-lg rounded-pill"
+          style="background-color: #006ad0; color: white"
+        >
+          Register
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        <small class="text-muted">
+          Already have an account?
+          <a [routerLink]="['/login']" class="fw-semibold" style="color: #006ad0"> Login here </a>
+        </small>
+      </div>
+    </form>
+  </div>
+</div>

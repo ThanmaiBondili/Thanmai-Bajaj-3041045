@@ -1,0 +1,26 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 fw-bold">Featured Products</h2>
+
+  <div class="row g-4">
+    @for (product of products; track product.name) {
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card h-100 shadow-sm border-0">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          class="card-img-top"
+          style="height: 200px; object-fit: cover"
+        />
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">{{ product.description }}</p>
+          <h6 class="fw-bold text-success">₹{{ product.price }}</h6>
+        </div>
+        <div class="card-footer bg-transparent border-0 text-center">
+          <button class="btn btn-primary w-100"><i class="bi bi-cart-fill"></i> Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

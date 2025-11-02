@@ -1,0 +1,10 @@
+<bajaj-side-nav-bar></bajaj-side-nav-bar>
+<!-- <app-navbar></app-navbar> -->
+<!-- Show slider and home only on home route -->
+@if (isHomePage) {
+<bajaj-slider></bajaj-slider>
+<!-- <bajaj-home></bajaj-home> -->
+<bajaj-categories-list></bajaj-categories-list>
+}
+<router-outlet></router-outlet>
+<bajaj-footer></bajaj-footer>

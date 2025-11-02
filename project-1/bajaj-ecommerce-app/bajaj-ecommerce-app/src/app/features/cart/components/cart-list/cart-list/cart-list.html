@@ -1,0 +1,90 @@
+<section class="container my-5">
+  <h3 class="fw-bold mb-4">🛒 Your Cart</h3>
+
+  @if (cartItems.length > 0) {
+  <div class="list-group">
+    @for (item of cartItems; track item._id) {
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <h6 class="fw-semibold">{{ item.productId.name }}</h6>
+        <p class="text-muted mb-0">Qty: {{ item.quantity }}</p>
+      </div>
+      <span class="fw-bold text-primary">₹{{ item.productId.price }}</span>
+    </div>
+    }
+  </div>
+  } @else {
+  <p class="text-muted">Your cart is empty.</p>
+  }
+</section> 
+
+
+<!-- 
+<div class="container py-5">
+  <h3 class="mb-4 fw-bold text-primary">Your Shopping Cart</h3>
+
+  @if (cartItems.length === 0) {
+  <div class="alert alert-info text-center">Your cart is empty!</div>
+  } @else {
+  <div class="row">
+    <div class="col-md-8">
+      <div *ngFor="let item of cartItems" class="card mb-3 shadow-sm rounded-4">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <img
+              [src]="item.image || 'https://via.placeholder.com/80'"
+              class="rounded me-3"
+              style="width: 80px; height: 80px; object-fit: cover"
+            />
+            <div>
+              <h6 class="fw-bold">{{ item.title }}</h6>
+              <p class="mb-0 text-muted">₹{{ item.price }}</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-center">
+            <button
+              class="btn btn-outline-secondary btn-sm me-2"
+              (click)="decreaseQty(item)"
+            >
+              -
+            </button>
+            <span class="fw-semibold">{{ item.quantity }}</span>
+            <button
+              class="btn btn-outline-secondary btn-sm ms-2"
+              (click)="increaseQty(item)"
+            >
+              +
+            </button>
+            <button
+              class="btn btn-outline-danger btn-sm ms-4"
+              (click)="removeFromCart(item._id)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-3">Order Summary</h5>
+        <p class="d-flex justify-content-between">
+          <span>Total Items:</span> <span>{{ cartItems.length }}</span>
+        </p>
+        <p class="d-flex justify-content-between fw-bold">
+          <span>Total Amount:</span> <span>₹{{ totalPrice }}</span>
+        </p>
+        <button
+          class="btn btn-primary w-100 mt-3 rounded-pill"
+          (click)="proceedToCheckout()"
+        >
+          Proceed to Payment
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+
+ -->
